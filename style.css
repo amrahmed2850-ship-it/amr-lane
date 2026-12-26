@@ -1,0 +1,32 @@
+@font-face{font-family:Alexandria;src:url(fonts/Alexandria.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#0e2530;--soft:#38505b;--red:#c7301c;--deck:38vw}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(to left,#cfd5d6 var(--deck),#0f7598 var(--deck)) fixed;color:var(--ink);font:400 1.125rem/1.75 Alexandria,Tahoma,sans-serif}
+#pool{position:fixed;inset:0;width:100%;height:100lvh;z-index:-1}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+header{position:fixed;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,3vw,48px)}
+header>a:first-child{font-weight:700;font-size:1.25rem;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:8px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;transition:transform .16s cubic-bezier(.22,1,.36,1),background-color .16s}
+header .btn{min-height:44px;padding:0 20px;background:#fff;color:var(--ink)}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{background:#a92413}header .btn:hover{background:#e3edf0}}
+section{height:100svh;min-height:560px;display:flex;align-items:center}
+section>div{width:var(--deck);padding:90px clamp(20px,3vw,48px) 40px}
+h1,h2{font-weight:700;line-height:1.35;text-wrap:balance}
+h1{font-size:clamp(2rem,3.5vw,3.6rem)}
+h2{font-size:clamp(1.8rem,2.9vw,3rem)}
+section p{margin-top:16px;color:var(--soft);max-width:32ch;text-wrap:pretty}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:28px!important;max-width:none!important}
+.txt{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink);text-underline-offset:6px}
+@media(max-width:760px){
+  :root{--deck:100vw}
+  body{background:#0b5672 fixed;color:#fff}
+  section{align-items:flex-end}
+  section>div{padding:0 22px 8svh 44px}
+  section p{color:#e6f4f8}
+  .txt{color:#fff}
+  :focus-visible{outline-color:#fff}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
